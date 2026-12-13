@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #070916;
+    color: #eef2ff;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom holographic glass surfaces matching nocturnal command aesthetic */
+.holo-card {
+  background: linear-gradient(160deg, rgba(16, 21, 44, 0.84) 0%, rgba(10, 14, 31, 0.92) 100%);
+  border: 1px solid rgba(114, 134, 224, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(165, 180, 252, 0.08),
+    0 18px 42px -18px rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(16px);
+}
+
+.holo-row-active {
+  background: linear-gradient(
+    90deg,
+    rgba(109, 74, 255, 0.28) 0%,
+    rgba(66, 99, 235, 0.2) 55%,
+    rgba(56, 189, 248, 0.12) 100%
+  );
+  border: 1px solid rgba(139, 116, 255, 0.72);
+  box-shadow:
+    0 0 22px -4px rgba(124, 92, 255, 0.45),
+    inset 0 0 14px rgba(56, 189, 248, 0.14);
+}
+
+.holo-primary-btn {
+  background: linear-gradient(95deg, #6d3bff 0%, #5b5cff 52%, #3b82f6 100%);
+  box-shadow:
+    0 8px 24px -6px rgba(99, 102, 241, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.holo-primary-btn:hover {
+  filter: brightness(1.09);
+}
+
+.holo-stage-mask {
+  mask-image: radial-gradient(
+    ellipse 94% 96% at 50% 48%,
+    rgba(0, 0, 0, 1) 74%,
+    rgba(0, 0, 0, 0.65) 89%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 94% 96% at 50% 48%,
+    rgba(0, 0, 0, 1) 74%,
+    rgba(0, 0, 0, 0.65) 89%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+@keyframes holo-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes holo-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.35;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(280%);
+    opacity: 0;
+  }
+}
+
+@keyframes voice-bar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-holo-float {
+  animation: holo-float 5.5s ease-in-out infinite;
+}
+
+.animate-holo-scan {
+  animation: holo-scan 6.5s linear infinite;
+}
+
+.animate-voice-bar {
+  animation: voice-bar 0.85s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-holo-float,
+  .animate-holo-scan,
+  .animate-voice-bar {
+    animation: none;
+  }
+}
+
+/* Subtle dark scrollbar for dense feeds */
+.subtle-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background: rgba(129, 140, 248, 0.25);
+  border-radius: 9999px;
+}
+
+.subtle-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.45);
+}

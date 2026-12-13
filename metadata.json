@@ -1,0 +1,6 @@
+{
+  "name": "Ava — Holographic AI Assistant & Agent Hub",
+  "description": "Real-time holographic AI assistant dashboard that coordinates specialized agents, streams live work updates, and delivers personalized briefings.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
